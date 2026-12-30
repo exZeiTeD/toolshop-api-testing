@@ -20,6 +20,43 @@ The main goal of this project is to practice REST API testing, analyze API respo
 - **Google Sheets** — writing test cases and recording test results.
 - **Git and GitHub** — version control and project documentation.
 
+## Postman Setup
+
+### Import the Collection
+
+1. Download `postman/toolshop-api-testing-public.collection.json` from this repository.
+2. Open Postman.
+3. Click **Import** and select the downloaded JSON file.
+
+### Configure the Environment
+
+Create a new environment named `Toolshop - Local` and add the following variables:
+
+| Variable | Value |
+|---|---|
+| `baseUrl` | `https://api.practicesoftwaretesting.com` |
+| `email` | Your test account email |
+| `password` | Your test account password |
+| `userId` | Your test user ID |
+| `cartId` | Your test cart ID |
+
+Select this environment before sending requests.
+
+### Authentication
+
+1. Run `POST - Succesful Login` using your test account credentials.
+2. Copy the `access_token` value from the response.
+3. Set the corresponding `json_web_token_*` collection variable used by the authenticated request.
+4. Send the request.
+
+The collection uses separate token variables for authenticated requests. Tokens are not automatically saved after login.
+
+### Test Data
+
+Some requests contain predefined product and cart IDs. These IDs refer to the original practice data and may need to be replaced with valid IDs from your own test session.
+
+**Note:** Use your own test account and test data. Be careful when executing DELETE requests: they remove products from a cart or delete the cart itself. Never publish passwords or access tokens.
+
 ## Testing Scope
 
 The project covers the following API modules:
